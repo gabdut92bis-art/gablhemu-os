@@ -1,0 +1,19 @@
+name: Construire GablhEmu OS
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer
+        run: |
+          unzip -q GablhEmu-OS-Debian.zip
+          for z in *.zip; do
+            [ "$z" != "GablhEmu-OS-Debian.zip" ] && cp "$z" GablhEmu-OS-Debian/app/
+          done
+      - name: Construire l'ISO
+        run: cd GablhEmu-OS-Debian && sudo bash ./construire.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GablhEmu-OS-iso
+          path: GablhEmu-OS-Debian/GablhEmu-OS.iso
