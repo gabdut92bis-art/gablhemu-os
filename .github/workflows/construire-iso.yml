@@ -8,8 +8,9 @@ jobs:
       - name: Préparer
         run: |
           unzip -q GablhEmu-OS-Debian.zip
+          mkdir -p GablhEmu-OS-Debian/app
           for z in *.zip; do
-            [ "$z" != "GablhEmu-OS-Debian.zip" ] && cp "$z" GablhEmu-OS-Debian/app/
+            if [ "$z" != "GablhEmu-OS-Debian.zip" ]; then cp "$z" GablhEmu-OS-Debian/app/; fi
           done
       - name: Construire l'ISO
         run: cd GablhEmu-OS-Debian && sudo bash ./construire.sh
